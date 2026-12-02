@@ -44,6 +44,7 @@ type AirbyteService interface {
 	GetConnectionByID(connectionId string) (ConnectionData, []byte, error)
 	ListAvailableStreams(sourceId string, destinationId string, ignoreCache bool) ([]AvailableStream, []byte, error)
 	UpdateConnectionStreams(connectionId string, streams []json.RawMessage) (ConnectionData, error)
+	ListJobs(q JobsQuery) ([]Job, []json.RawMessage, error)
 
 	//Workspace
 	ListWorkspaces() *ListWorkspacesResponse
